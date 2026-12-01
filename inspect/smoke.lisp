@@ -5,7 +5,7 @@
 ;;;; pump the loop several frames (paint into the framebuffer + advance timers),
 ;;;; and write the page canvas to a PNG so the render can be eyeballed.
 ;;;;
-;;;;   sbcl --script inspect/smoke.lisp
+;;;;   $LISP --script inspect/smoke.lisp
 (require "asdf")
 ;; --script skips ~/.sbclrc, so bootstrap quicklisp explicitly for the deps.
 (let ((ql (merge-pathnames "quicklisp/setup.lisp" (user-homedir-pathname))))

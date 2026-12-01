@@ -7,7 +7,7 @@
 ;;;; <outdir>/<basename>.weft.json per file.  The GEOMETRY DIFF against Chromium's
 ;;;; dump (text-audit-chrome.js) is done by text-audit-diff.py with font tolerance.
 ;;;;
-;;;;   sbcl --dynamic-space-size 4096 --script inspect/text-audit.lisp <outdir> <width> <file>...
+;;;;   $LISP --dynamic-space-size 4096 --script inspect/text-audit.lisp <outdir> <width> <file>...
 (let ((ql (merge-pathnames "quicklisp/setup.lisp" (user-homedir-pathname))))
   (when (probe-file ql) (load ql)))
 (require :asdf)

@@ -5,7 +5,7 @@
 ;;;; that come back over the wire.  Everything between chrome offsets and keysym
 ;;;; translation lives only in that layer, so only this can catch it.
 ;;;;
-;;;;   sbcl --control-stack-size 256 --dynamic-space-size 4096 --non-interactive \
+;;;;   $LISP --control-stack-size 256 --dynamic-space-size 4096 --non-interactive \
 ;;;;        --load inspect/glass-forms.lisp
 (require :asdf)
 (load "~/quicklisp/setup.lisp")

@@ -33,7 +33,8 @@
                 :components ((:file "ui")            ; immediate-mode widget kit over glass
                              (:file "nav")           ; navigation tree (nodes / cursor / branching)
                              (:file "scroll-perf")   ; per-frame paint counters (flag-gated, off)
-                             (:file "glass-shell"))))) ; the browser shell (chrome + input + pump)
+                             (:file "glass-shell")    ; the browser shell (chrome + input + pump)
+                             (:file "cli")))))        ; the loom command (bin/loom): MAIN returns an exit code
 
 (defsystem "loom/test"
   :description "Headless tests for loom: the pure logic (hit-testing, pointer->DOM
@@ -41,11 +42,14 @@
                 (load -> render -> dispatch a click -> observe the DOM react),
                 and the form-interaction gate — click/type at pixel coordinates
                 and assert on both the DOM and what got painted."
-  :depends-on ("loom")
-  :components ((:module "inspect" :components ((:file "tests") (:file "forms-interact"))))
+  :depends-on ("loom" "loom/glass")
+  :components ((:module "inspect" :components ((:file "tests") (:file "forms-interact")
+                                               (:file "cli-test"))))   ; bin/loom's arguments
   :perform (test-op (o c)
-             ;; run BOTH, then decide: a failure in one should not hide the
-             ;; other's result, which is the whole point of having two gates.
+             ;; run ALL, then decide: a failure in one should not hide the
+             ;; others' results, which is the whole point of having separate gates.
              (let* ((core  (uiop:symbol-call :loom.test :run))
-                    (forms (uiop:symbol-call :loom.forms-interact :run)))
-               (unless (and core forms) (error "loom: test failures")))))
+                    (forms (uiop:symbol-call :loom.forms-interact :run))
+                    (cli   (handler-case (uiop:symbol-call :loom.cli-test :run)
+                             (error (e) (format t "~&~a~%" e) nil))))
+               (unless (and core forms cli) (error "loom: test failures")))))

@@ -16,7 +16,7 @@
 ;;;; difference is a real weft rendering difference, surfaced with its magnitude so
 ;;;; near-misses are visible.
 ;;;;
-;;;;   sbcl --dynamic-space-size 4096 --script inspect/wpt-reftest.lisp \
+;;;;   $LISP --dynamic-space-size 4096 --script inspect/wpt-reftest.lisp \
 ;;;;        <category> [limit] [wpt-root]
 ;;;;   e.g.  … css/css-flexbox 200
 ;;;;

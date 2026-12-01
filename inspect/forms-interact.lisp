@@ -9,7 +9,7 @@
 ;;;; the painted pixels.
 ;;;;
 ;;;; It runs as part of `asdf:test-system "loom"'.  Standalone:
-;;;;   sbcl --dynamic-space-size 4096 --noinform --non-interactive \
+;;;;   $LISP --dynamic-space-size 4096 --noinform --non-interactive \
 ;;;;     --eval '(asdf:load-system "loom")' --load inspect/forms-interact.lisp \
 ;;;;     --eval '(unless (loom.forms-interact:run) (sb-ext:exit :code 1))'
 (defpackage #:loom.forms-interact

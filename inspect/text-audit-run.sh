@@ -18,7 +18,7 @@ echo "== chromium reference =="
 node "$HERE/text-audit-chrome.js" "$WORK/files.txt" "$WORK" "$WIDTH" 2>&1 | tail -3
 
 echo "== weft =="
-sbcl --dynamic-space-size 4096 --script "$HERE/text-audit.lisp" "$WORK" "$WIDTH" $(cat "$WORK/files.txt") 2>&1 | tail -3
+"${LISP:-sbcl}" --dynamic-space-size 4096 --script "$HERE/text-audit.lisp" "$WORK" "$WIDTH" $(cat "$WORK/files.txt") 2>&1 | tail -3
 
 echo "== diff =="
 python3 "$HERE/text-audit-diff.py" "$WORK" $VERBOSE

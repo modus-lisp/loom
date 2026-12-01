@@ -11,7 +11,7 @@
 ;;;; Chromium is driven by hn-audit-chrome.js (Playwright, JS off) — the one external
 ;;;; edge; weft rendering, the diff and the scoring are Lisp.
 ;;;;
-;;;;   sbcl --dynamic-space-size 4096 --script inspect/wpt-vs-chrome.lisp \
+;;;;   $LISP --dynamic-space-size 4096 --script inspect/wpt-vs-chrome.lisp \
 ;;;;        <wpt-root> <category> [limit] [width]
 ;;;;   e.g.  … ~/wpt css/css-sizing 200
 (require :asdf)

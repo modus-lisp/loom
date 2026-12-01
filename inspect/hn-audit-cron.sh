@@ -7,4 +7,4 @@
 export PATH="/usr/local/bin:/usr/bin:/bin:$PATH"
 cd "$(cd "$(dirname "$0")/.." && pwd)" || exit 1      # this repo, wherever it is checked out
 echo "===== hn-audit $(date -u +%FT%TZ) ====="
-exec sbcl --dynamic-space-size 4096 --script inspect/hn-audit.lisp
+exec "${LISP:-sbcl}" --dynamic-space-size 4096 --script inspect/hn-audit.lisp

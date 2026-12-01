@@ -8,7 +8,7 @@
 ;;;; fuzzy-pixel-compares.  weft passes a test only if it renders that test the way
 ;;;; Chrome renders the reference, so a pass is a REAL cross-engine correctness win.
 ;;;;
-;;;;   sbcl --dynamic-space-size 4096 --script inspect/wpt-reftest-chrome.lisp \
+;;;;   $LISP --dynamic-space-size 4096 --script inspect/wpt-reftest-chrome.lisp \
 ;;;;        <category> [limit] [wpt-root]
 ;;;;   e.g.  … css/css-backgrounds 40
 ;;;;

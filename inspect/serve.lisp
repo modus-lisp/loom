@@ -5,7 +5,7 @@
 ;;;; sends clicks back as (x,y).  The server hit-tests, dispatches the DOM click /
 ;;;; follows the link, re-renders, and serves the new raster.  All the browsing
 ;;;; logic is loom's SDL-free page model; this file is just an HTTP front-end.
-;;;;   sbcl --script inspect/serve.lisp [port]
+;;;;   $LISP --script inspect/serve.lisp [port]
 ;; --script skips the init file, so load quicklisp explicitly: it sets up ASDF, the
 ;; quicklisp dists (chipz + other weft deps) and local-projects (weft/loom/shuttle).
 (let ((ql (merge-pathnames "quicklisp/setup.lisp" (user-homedir-pathname))))

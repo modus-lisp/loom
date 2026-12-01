@@ -14,6 +14,6 @@ trap 'rm -f "$CH" "$WE"' EXIT
 
 echo "comparing $URL @ ${W}px" >&2
 node "$DIR/cmp-chrome.js" "$URL" "$W" > "$CH"
-CMP_URL="$URL" CMP_W="$W" sbcl --noinform --dynamic-space-size 4096 --non-interactive \
+CMP_URL="$URL" CMP_W="$W" "${LISP:-sbcl}" --noinform --dynamic-space-size 4096 --non-interactive \
   --load "$DIR/cmp-weft.lisp" 2>/dev/null > "$WE"
 python3 "$DIR/cmp-diff.py" "$CH" "$WE" "$W"

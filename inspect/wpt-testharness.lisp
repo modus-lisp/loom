@@ -14,7 +14,7 @@
 ;;;; document.readyState="complete" immediately, which defeats testharness's phase
 ;;;; model so its completion callback never fires.
 ;;;;
-;;;;   sbcl --dynamic-space-size 4096 --script inspect/wpt-testharness.lisp \
+;;;;   $LISP --dynamic-space-size 4096 --script inspect/wpt-testharness.lisp \
 ;;;;        <category> [limit] [wpt-root] [width]
 ;;;;   e.g.  … css/css-values 300
 ;;;;

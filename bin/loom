@@ -1,0 +1,37 @@
+":" ; exec "${LISP:-sbcl}" --script "$0" "$@"
+;;;; bin/loom — browse a page over VNC with weft.  `bin/loom --help'.
+;;;;
+;;;; The first line is for sh: it runs this file with $LISP (default sbcl).  To Lisp it is
+;;;; a string and a comment, so the file is also plain Lisp: LOAD it in a running image.
+
+(require :asdf)
+
+;;; A rendered page wants a deep stack and a 4 GB heap, and --script starts SBCL with its
+;;; defaults (2 MB, 1 GB).  So on SBCL, when the heap is smaller, run this file again in a
+;;; Lisp started with both, and exit with its code.  --help needs neither.
+#+sbcl
+(let ((args (uiop:command-line-arguments)))
+  (when (and (< (sb-ext:dynamic-space-size) (* 4096 1024 1024))
+             (not (intersection args '("-h" "--help") :test #'string=)))
+    ;; Ctrl-C reaches both processes; the child stops and exits 0, and this one waits for
+    ;; it rather than dying with a backtrace of its own.
+    (sb-sys:enable-interrupt sb-unix:sigint :ignore)
+    (uiop:quit
+     (nth-value 2 (uiop:run-program
+                   (list* (or (uiop:getenv "LISP") "sbcl")
+                          "--control-stack-size" "256" "--dynamic-space-size" "4096"
+                          "--script" (uiop:native-namestring *load-truename*) args)
+                   :input :interactive :output :interactive :error-output :interactive
+                   :ignore-error-status t)))))
+
+(let* ((repo (uiop:pathname-parent-directory-pathname (uiop:pathname-directory-pathname *load-truename*)))
+       (ql (merge-pathnames "quicklisp/setup.lisp" (user-homedir-pathname))))
+  (unless (or (find-package "QL") (not (probe-file ql))) (load ql))
+  ;; the repo's parent: the workspace, or CI's checkout directory with the siblings
+  (asdf:initialize-source-registry
+   `(:source-registry (:tree ,(uiop:pathname-parent-directory-pathname repo))
+                      (:exclude "vendor" "deps" ".claude" ".git") :inherit-configuration)))
+(handler-bind ((warning #'muffle-warning))
+  (let ((*standard-output* (make-broadcast-stream))) (asdf:load-system "loom/glass")))
+
+(uiop:quit (uiop:symbol-call '#:loom.cli '#:main (uiop:command-line-arguments)))

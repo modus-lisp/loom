@@ -24,7 +24,7 @@
 ;;;; encode what is left — and reports the ratio in both bytes and milliseconds.
 ;;;;
 ;;;; Run:
-;;;;   sbcl --dynamic-space-size 4096 --non-interactive \
+;;;;   $LISP --dynamic-space-size 4096 --non-interactive \
 ;;;;        --eval '(ql:quickload :loom/glass)' \
 ;;;;        --load inspect/scroll-bench.lisp \
 ;;;;        --eval '(loom.scroll-bench:run)'

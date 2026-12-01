@@ -7,7 +7,7 @@
 ;;;; (Playwright) — the one external edge; everything else is Lisp.
 ;;;;
 ;;;; No LLM, no interactivity — safe to run from cron:
-;;;;   sbcl --dynamic-space-size 4096 --script inspect/hn-audit.lisp
+;;;;   $LISP --dynamic-space-size 4096 --script inspect/hn-audit.lisp
 ;;;; Env: HN_WIDTH (1024), HN_DB (../loom-errors.db), HN_LOG_TOP (15),
 ;;;;      HN_MIN_SCORE (8), HN_TIMEOUT (60), HN_WORK (/tmp/hn-audit).
 ;; --script skips the init file, so load quicklisp explicitly (ASDF + the chipz

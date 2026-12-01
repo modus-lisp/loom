@@ -2,7 +2,7 @@
 ;;;; glass backend, no SDL, no X.  Serves the bundled home page, screenshots it,
 ;;;; clicks the "about" link (a real RFB pointer event -> DOM click -> navigate),
 ;;;; and screenshots the page it lands on.
-;;;;   sbcl --control-stack-size 256 --dynamic-space-size 4096 --non-interactive --load inspect/glass-demo.lisp
+;;;;   $LISP --control-stack-size 256 --dynamic-space-size 4096 --non-interactive --load inspect/glass-demo.lisp
 
 (require :asdf)
 (load "~/quicklisp/setup.lisp")

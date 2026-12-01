@@ -41,32 +41,28 @@ no X, no C library — the entire weaving stack (scribe / shuttle / gesso / sten
 ## Running it
 
 ```sh
-# a Common Lisp with Quicklisp (SBCL recommended), plus weft + its engine
-# siblings + glass visible to ASDF/Quicklisp, e.g.
-#   ln -s /path/to/loom  ~/quicklisp/local-projects/loom
-#   ln -s /path/to/weft  ~/quicklisp/local-projects/weft   (and scribe/shuttle/gesso/stencil)
-#   ln -s /path/to/glass ~/quicklisp/local-projects/glass
-
-sbcl --control-stack-size 256 --dynamic-space-size 4096 \
-     --eval '(ql:quickload :loom/glass)' \
-     --eval '(loom.glass:run-glass :port 5900)'            # the bundled home page
-# or a URL / local file:
-sbcl --control-stack-size 256 --dynamic-space-size 4096 \
-     --eval '(ql:quickload :loom/glass)' \
-     --eval '(loom.glass:run-glass :start "https://example.com" :port 5900)'
+bin/loom                              # bundled home page, VNC on :5900
+bin/loom https://example.com          # a URL
+bin/loom path/to/page.html            # a local file
+bin/loom https://example.com 5901     # a URL on a chosen VNC port
+bin/loom --help
 ```
 
-Then point a VNC viewer at `localhost:5900`. `:background t` returns immediately
-(the RFB server and repaint pump run in their own threads).
+Then point a VNC viewer at `localhost:5900`.  `bin/loom` is a Lisp file that runs on
+`$LISP` (default `sbcl`); on SBCL it restarts itself with a 4 GB heap and a deep stack,
+which a rendered page wants.  It finds weft, glass and the other sibling repos beside
+this one, so a checkout of the workspace is all it needs.
 
-Or with the helper script:
+From a running image, the same thing without a process:
 
-```sh
-./run.sh                              # bundled home page, VNC on :5900
-./run.sh https://example.com          # a URL
-./run.sh path/to/page.html            # a local file
-./run.sh https://example.com 5901     # a URL on a chosen VNC port
+```lisp
+(asdf:load-system "loom/glass")
+(loom.cli:main '("https://example.com" "5900"))          ; what bin/loom runs
+(loom.glass:run-glass :start "https://example.com" :port 5900 :background t)
 ```
+
+`:background t` returns immediately (the RFB server and repaint pump run in their own
+threads).
 
 ## How it's built
 
@@ -76,6 +72,7 @@ Or with the helper script:
 | `src/input.lisp` | pure pointer/wheel → DOM translation + scroll / URL math |
 | `src/main.lisp`  | start-page + `file://` → path helpers a driver needs to open its first page |
 | `src/glass-shell.lisp` | the glass driver: pack weft's canvas into a glass framebuffer, wire RFB input to the page model, run the repaint/timer pump (`loom/glass` system) |
+| `src/cli.lisp` | the `loom` command (`bin/loom`): `main` takes the arguments and returns an exit code |
 
 The correctness-critical logic lives in `input.lisp` + `page.lisp` and is fully
 unit-tested headlessly (`inspect/tests.lisp`): hit-testing, event translation,
@@ -94,12 +91,17 @@ client thread against the timer/repaint pump with one mutex.
 ## Tests
 
 ```sh
-# headless gates: pure logic + page model, and the form-interaction gate
-sbcl --eval '(asdf:test-system "loom")'
+# headless gates: pure logic + page model, the form-interaction gate, the command's usage
+bin/test
+# loom: every test passed
 
 # glass smoke test (load a real render, attach to a framebuffer, pump, write a PNG)
-sbcl --script inspect/smoke.lisp
+$LISP --script inspect/smoke.lisp
 ```
+
+`bin/test` runs `(asdf:test-system "loom")`, in about two seconds once compiled.
+The rest of `inspect/` is run by hand: the smoke test above, the VNC round trips
+below, and the WPT and Chrome comparisons, which need fixtures, Chrome or the network.
 
 `inspect/glass-demo.lisp` closes the loop headlessly: it serves the bundled home
 page over VNC, sends a real RFB click on a link with an in-process RFB client, and
