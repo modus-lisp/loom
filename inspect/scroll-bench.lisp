@@ -25,7 +25,7 @@
 ;;;;
 ;;;; Run:
 ;;;;   $LISP --dynamic-space-size 4096 --non-interactive \
-;;;;        --eval '(ql:quickload :loom/glass)' \
+;;;;        --eval '(require :loom/glass)' \
 ;;;;        --load inspect/scroll-bench.lisp \
 ;;;;        --eval '(loom.scroll-bench:run)'
 ;;;; Knobs: :port :steps :cadence :width :height :chrome.

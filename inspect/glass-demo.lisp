@@ -8,7 +8,7 @@
 (load "~/quicklisp/setup.lisp")
 (handler-bind ((warning #'muffle-warning))
   (let ((*standard-output* (make-broadcast-stream)))
-    (ql:quickload '(:glass :zpng :chipz))
+    (mapc #'require '(:glass :zpng :chipz))
     (asdf:load-system :loom/glass)))
 
 (defpackage #:lgdemo (:use #:cl)) (in-package #:lgdemo)
